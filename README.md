@@ -38,24 +38,24 @@ We list the included functions alphabetically and give a short overview of their
 - `hyperparameters.py`: Computation and handling of hyperparameters. 
 - `kernels.py`: Used to construct kernel matrices, i.e. Gaussian and Laplacian kernel matrices. 
 - `main.py`: Runs the experiments on the available dataset.
-- `motivating_example.py`: Creates the artificial example and generates the corresponding plot shown in the paper.
 - `metrics.py`: Includes the metrics of interest, i.e. predicitve errors (RMSE, MAE), VFE evaluation, predictive mean.
+- `motivating_example.py`: Creates the artificial example and generates the corresponding plot shown in the paper.
 - `rpcholesky.py`: Realization of randomly pivoted Cholesky.
 - `run_abalone.py`: Runs the experiment on the Abalone dataset.
 - `run_kin40k.py`: Runs the experiment on the KIN40K dataset.
 - `run_qm7.py`: Runs the experiment on the QM7 dataset.
-- `uniform_cholesky.py`:
+- `uniform_cholesky.py`: Realization of uniform pivot selection for pivoted Cholesky. This corresponds to the classical Nyström approximation with random subset selection.
 In order to reproduce the plots found in the paper, we have included the following files:
 - `plot_by_metric.py`: Plots the results for the regression datasets. This will generate plots for the comparison of the approximation error, the VFE gap, the test error against the rank. Additionally, it produces the plot, where we plot the VFE gap against the number of evaluated kernel entries.
+- `plot_results.py`: Plots the results for the datasets individually. Each plot then shows trace norm error, VFE gap, prediction error and evaluated kernel columns per dataset.
 - `plot_s_comparison`: Generates the plot that compares RPCholesky to different batch size choices $s$ for $\Delta$-VFE pivoted Cholesky on QM7. 
 - `plot_utils.py`: utility functions used for plotting. This is shared across all plotting routines.
 ### Data
-You can recreate the data from our experiments by using the `run_*.py` files for the regression datasets or `adversarial_scaled.py`
+You can recreate the data from our experiments by using the `run_*.py` files for the regression datasets or `adversarial_scaled.py`. If you want to compute everything from scratch make sure to set `OVERWRITE = True` at the beginning of each of these scripts. Otherwise the plotting routines will use the data that has been provided with this repository.
 
 ### Hyperparameters & Baseline Reference Values
-The hyperparameters used for the respective experiments, can be found in the corresponding folder `Data/Abalone/Full/full_gaussian_hypers.dat` and 
-`Data/QM7/Full/full_laplacian_fold={FOLD}_hypers.dat`, where FOLD stands for one of QM7's five folds. Additionally, these files contain the 
-MAEs and RMSEs (original and standardized) of the original problem, i.e. using the entire (training) dataset, as well as the seeds used for the experiments. 
+The hyperparameters used for the respective experiments, can be found in the corresponding folder `Data/Abalone/Full/` and 
+`Data/QM7/Full/`. Additionally, these files contain the MAEs and RMSEs (original and standardized) of the original problem, i.e. using the entire (training) dataset, as well as the seeds used for the experiments. 
 
 ### The $\Delta$-VFE Pivoted Cholesky Algorithm
 ... is included in `delta_vfe.py` and is implemented in a batched manner. The file includes all necessary helpers to use the method $\Delta$-VFE pivoted Cholesky can be called as 
@@ -72,4 +72,4 @@ There you can further specify `s_values`, which is a list of batch sizes $s$, th
 
 
 ### Declaration of AI usage 
-In preparation of this code AI (Claude Opuse 5.5 (high effort)) has been used to optimize and reformat code. This is to ensure accessibility and usability of the repository. All modifications have been checked by the authors and the authors take full responsibilty for.
+In preparation of this code AI (Claude Opus 5.5 (high effort)) has been used to optimize and reformat code. This is to ensure accessibility and usability of the repository. All modifications have been checked by the authors and the authors take full responsibilty for.
