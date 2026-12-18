@@ -21,7 +21,8 @@ The specific version that were used to generate the results are given in bracket
 This repository includes the code to: 
 - Reproduce the results and 
 - figures that can be found in the paper. 
-- Compute approximate Cholesky factors using classical pivoted Cholesky, RPCholesky and $\Delta$-VFE pivoted Cholesky. Where the first two are used for comparison.
+- Compute approximate Cholesky factors using classical and uniformly pivoted Cholesky, RPCholesky and $\Delta$-VFE pivoted Cholesky with parameter $s$. Where the first three are used for comparison.
+- The corresponding generated data can be found in `Data/`. 
 
 ### Included Functions
 We list the included functions alphabetically and give a short overview of their usage.
@@ -30,7 +31,7 @@ We list the included functions alphabetically and give a short overview of their
 - `data_handling.py`: Loads and prepares the datasets (Abalone, QM7).
 - `delta_vfe.py`: Realization of the $\Delta$-VFE Pivoted Cholesky algorithm as found in our paper (batched version). Naive implementation.
 - `delta_vfe_fast.py`: Faster realization of the previous method by reusing elements.
-- `exhaustive_vfe.py': Realization for the full, greedy $\Delta$-VFE by settint $s=n$. Same effect as if setting $s=n$ manually on the other methods.
+- `exhaustive_vfe.py`: Realization for the full, greedy $\Delta$-VFE by settint $s=n$. Same effect as if setting $s=n$ manually on the other methods.
 - `full_gpr.py`: Creates the baseline reference, i.e. runs GPR on the full (training) dataset using the original kernel matrix.
 - `greedy_cholesky.py`: Realization of classical pivoted Cholesky.
 - `helpers.py`: Several helper functions. 
@@ -71,5 +72,4 @@ There you can further specify `s_values`, which is a list of batch sizes $s$, th
 
 
 ### Declaration of AI usage 
-In preparation of this code AI (Claude Opuse 5.5 (high effort)) has been used to optimize and reformat code. This is to ensure 
-accessibility and usability of the repository. All modifications have been checked by the authors and the authors take full responsibilty for.
+In preparation of this code AI (Claude Opuse 5.5 (high effort)) has been used to optimize and reformat code. This is to ensure accessibility and usability of the repository. All modifications have been checked by the authors and the authors take full responsibilty for.
