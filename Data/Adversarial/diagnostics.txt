@@ -1,0 +1,39 @@
+RBF clustered Frobenius-vs-VFE stress test
+============================================================
+
+n = 230
+clusters = 6 nuisance x 25 points + 4 signal x 20 points
+RBF lengthscale = 0.08
+cluster width = 0.02
+cluster spacing = 1
+noise variance = 1.0
+Mahalanobis energy y^T(K+sigma2 I)^(-1)y = 3.830850409410
+
+Leading eigenvalues of K:
+[24.860045 24.860045 24.860045 24.860045 24.860045 24.860045 19.885787
+ 19.885787 19.885787 19.885787  0.13964   0.13964 ]
+
+Best rank-4 cluster-representative VFE subset: (6, 7, 8, 9)
+Cluster-representative VFE gap at rank 4: 64.863259036
+Frobenius-oracle VFE gap at rank 4: 93.4242159392
+Exhaustive greedy Delta-VFE gap at rank 4: 64.863259036
+
+Principal angles (degrees) between top-4 Frobenius eigenspace and best rank-4 cluster-representative Cholesky subspace:
+[90. 90. 90. 90.]
+
+Principal angles (degrees) between top-4 Frobenius eigenspace and response-cluster indicator subspace:
+[90. 90. 90. 90.]
+
+Exhaustive Delta-VFE pivot clusters:
+[8, 9, 6, 7, 0, 2, 4, 5, 1, 3, 2, 3]
+
+Greedy pivoted Cholesky in the original point order (ties broken by position), pivot clusters:
+[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 9]
+its VFE gap by rank: [126.0186 115.3982 104.7779  94.1575  83.5372  72.9168  55.1255  37.3341
+  19.5427   1.7514   1.5642   1.4085]
+
+Mean total runtime over all 10 ranks:
+  Greedy: 0.000314 s
+  RPCholesky: 0.000360 s
+  Uniform: 0.000041 s
+  Delta-VFE (s=4): 0.001112 s
